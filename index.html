@@ -1,0 +1,386 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Finder</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <form action="success.html" method="get" aria-labelledby="form-title">
+      <h2 id="form-title">Finder</h2>
+
+      <div class="form-group">
+        <label for="name">Full Name</label>
+        <input
+          id="name"
+          name="name"
+          type="text"
+          placeholder="John Doe"
+          minlength="2"
+          maxlength="50"
+          autocomplete="cc-name"
+          required
+          autofocus
+        />
+      </div>
+
+      <div class="form-group">
+        <label for="email">Email</label>
+        <input
+          id="email"
+          name="email"
+          type="email"
+          placeholder="example@mail.com"
+          required
+        />
+      </div>
+
+      <div class="form-group">
+        <label for="phone-number">Phone number* +45</label>
+        <input
+          id="phone-number"
+          name="phone-number"
+          type="tel"
+          placeholder="12 34 56 78"
+          pattern="\d{8}|\d{2} \d{2} \d{2} \d{2}"
+          required
+        />
+      </div>
+
+      <div class="form-group">
+        <label for="password">Password</label>
+        <input
+          id="password"
+          name="password"
+          type="password"
+          placeholder="Enter password"
+          minlength="6"
+          required
+        />
+      </div>
+
+      <div class="form-group">
+        <label for="birthday">Birthday</label>
+        <input
+          id="birthday"
+          name="birthday"
+          type="date"
+          lang="en-GB"
+          required
+        />
+      </div>
+
+      <div class="form-group">
+        <label for="location">Country</label>
+        <select id="location" name="location" required>
+          <option value="" disabled selected hidden>
+            -- Select location --
+          </option>
+          <option value="al">Albania</option>
+          <option value="ad">Andorra</option>
+          <option value="am">Armenia</option>
+          <option value="at">Austria</option>
+          <option value="az">Azerbaijan</option>
+          <option value="by">Belarus</option>
+          <option value="be">Belgium</option>
+          <option value="ba">Bosnia and Herzegovina</option>
+          <option value="bg">Bulgaria</option>
+          <option value="hr">Croatia</option>
+          <option value="cy">Cyprus</option>
+          <option value="cz">Czechia</option>
+          <option value="dk">Denmark</option>
+          <option value="ee">Estonia</option>
+          <option value="fi">Finland</option>
+          <option value="fr">France</option>
+          <option value="ge">Georgia</option>
+          <option value="de">Germany</option>
+          <option value="gr">Greece</option>
+          <option value="hu">Hungary</option>
+          <option value="is">Iceland</option>
+          <option value="ie">Ireland</option>
+          <option value="it">Italy</option>
+          <option value="kz">Kazakhstan</option>
+          <option value="xk">Kosovo</option>
+          <option value="lv">Latvia</option>
+          <option value="li">Liechtenstein</option>
+          <option value="lt">Lithuania</option>
+          <option value="lu">Luxembourg</option>
+          <option value="mt">Malta</option>
+          <option value="md">Moldova</option>
+          <option value="mc">Monaco</option>
+          <option value="me">Montenegro</option>
+          <option value="nl">Netherlands</option>
+          <option value="mk">North Macedonia</option>
+          <option value="no">Norway</option>
+          <option value="pl">Poland</option>
+          <option value="pt">Portugal</option>
+          <option value="ro">Romania</option>
+          <option value="ru">Russia</option>
+          <option value="sm">San Marino</option>
+          <option value="rs">Serbia</option>
+          <option value="sk">Slovakia</option>
+          <option value="si">Slovenia</option>
+          <option value="es">Spain</option>
+          <option value="se">Sweden</option>
+          <option value="ch">Switzerland</option>
+          <option value="tr">Türkiye</option>
+          <option value="ua">Ukraine</option>
+          <option value="uk">United Kingdom</option>
+          <option value="va">Vatican City</option>
+          <option value="us">United States</option>
+        </select>
+      </div>
+
+      <div class="form-group" id="gender-group">
+        <label>Gender</label>
+        <label
+          ><input type="radio" name="gender" value="man" required /> Man</label
+        >
+        <label><input type="radio" name="gender" value="woman" /> Woman</label>
+        <label
+          ><input
+            id="gender-nb"
+            type="radio"
+            name="gender"
+            value="non-binary"
+          />
+          Non-binary</label
+        >
+        <label
+          ><input
+            id="gender-prefer"
+            type="radio"
+            name="gender"
+            value="prefer-not"
+          />
+          Prefer not to say</label
+        >
+        <input
+          class="pronouns-box"
+          id="pronouns_box"
+          name="pronouns"
+          type="text"
+          placeholder="e.g. she/her, he/him, they/them"
+        />
+      </div>
+
+      <div class="form-group">
+        <label for="sexuality">Sexuality</label>
+        <select id="sexuality" name="sexuality" required>
+          <option value="" disabled selected hidden>
+            -- Select sexuality --
+          </option>
+          <option value="straight">Straight</option>
+          <option value="gay">Gay</option>
+          <option value="bisexual">Bisexual</option>
+          <option value="asexual">Asexual</option>
+          <option value="other">Other</option>
+        </select>
+      </div>
+
+      <div class="form-group">
+        <label for="interest">Interested in</label>
+        <select id="interest" name="interest" required>
+          <option value="" disabled selected hidden>
+            -- Select preference --
+          </option>
+          <option value="men">Men</option>
+          <option value="women">Women</option>
+          <option value="everyone">Everyone</option>
+        </select>
+      </div>
+
+      <div class="form-group" id="intention-group">
+        <label>Dating intention</label>
+        <label
+          ><input
+            type="radio"
+            name="dating_intention"
+            value="long-term"
+            required
+          />
+          Long-term</label
+        >
+        <label
+          ><input
+            type="radio"
+            name="dating_intention"
+            value="open-to-short-term"
+          />
+          Open to short-term</label
+        >
+        <label
+          ><input type="radio" name="dating_intention" value="just-friends" />
+          Just friends</label
+        >
+        <label
+          ><input type="radio" name="dating_intention" value="unsure" />
+          Unsure</label
+        >
+        <label
+          ><input
+            id="intention-other"
+            type="radio"
+            name="dating_intention"
+            value="other"
+          />
+          Other</label
+        >
+        <input
+          class="other-box"
+          id="intention_other_box"
+          name="dating_intention_other"
+          type="text"
+          placeholder="If other, please specify…"
+        />
+      </div>
+
+      <div class="form-group">
+        <label for="workplace">Workplace (Company)</label>
+        <input
+          id="workplace"
+          name="workplace"
+          type="text"
+          placeholder="e.g. Google, Café Europa"
+        />
+      </div>
+
+      <div class="form-group">
+        <label for="job_title">Job title</label>
+        <input
+          id="job_title"
+          name="job_title"
+          type="text"
+          placeholder="e.g. Software Engineer, Barista"
+        />
+      </div>
+
+      <div class="form-group">
+        <label for="school">School / University</label>
+        <input
+          id="school"
+          name="school"
+          type="text"
+          placeholder="e.g. MIT, University of Copenhagen"
+        />
+      </div>
+
+      <div class="form-group">
+        <label for="education_level">Education Level</label>
+        <select id="education_level" name="education_level" required>
+          <option value="" disabled selected hidden>
+            -- Select education level --
+          </option>
+          <option value="high_school">High school</option>
+          <option value="bachelor">Bachelor’s degree</option>
+          <option value="master">Master’s degree</option>
+          <option value="phd">PhD</option>
+          <option value="trade">Trade / Technical</option>
+          <option value="other">Other</option>
+        </select>
+      </div>
+
+      <div class="form-group">
+        <label for="photos">Upload photos (min 1 — max 9)</label>
+        <input
+          id="photos"
+          name="photos"
+          type="file"
+          accept="image/*"
+          multiple
+          required
+          aria-describedby="photos-help"
+        />
+
+        <small>You can upload 1–9 images.</small>
+
+        <button type="button" class="popover-btn" popovertarget="photoTips">
+          Photo tips
+        </button>
+        <div id="photoTips" popover>
+          <h4>Photo Tips</h4>
+          <ul>
+            <li>Good lighting — avoid dark shots</li>
+            <li>At least one full-body photo</li>
+            <li>No sunglasses in every photo</li>
+            <li>Use recent pictures</li>
+          </ul>
+          <button
+            type="button"
+            class="close-btn"
+            popovertarget="photoTips"
+            popovertargetaction="hide"
+          >
+            Close
+          </button>
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label for="bio">Intro bio blurb</label>
+        <textarea
+          id="bio"
+          name="bio"
+          rows="3"
+          placeholder="Write a short intro about yourself…"
+        ></textarea>
+      </div>
+
+      <div class="form-group">
+        <label>Prompts (3 short answers)</label>
+        <input name="prompt_1" type="text" placeholder="My ideal Sunday…" />
+        <input
+          name="prompt_2"
+          type="text"
+          placeholder="Most irrational fear…"
+        />
+        <input name="prompt_3" type="text" placeholder="Two truths & a lie…" />
+      </div>
+
+      <div class="form-group">
+        <label for="hobbies">Hobbies / Interests</label>
+        <input
+          id="hobbies"
+          name="hobbies"
+          type="text"
+          placeholder="e.g. Workout, art, travel, cooking"
+        />
+      </div>
+
+      <div class="form-group">
+        <label for="virtues">Virtues (nice personality traits)</label>
+        <input
+          id="virtues"
+          name="virtues"
+          type="text"
+          placeholder="e.g. Kind, loyal, curious, funny"
+        />
+      </div>
+
+      <div class="form-group">
+        <label for="distance">Max distance from future lover (km)</label>
+
+        <input
+          type="range"
+          id="distance"
+          name="distance"
+          min="1"
+          max="100"
+          step="1"
+          value="25"
+          oninput="distance_value.value=this.value"
+          aria-describedby="distance-help"
+        />
+        <div class="distance-output">
+          <output id="distance_value" for="distance" aria-live="polite"
+            >25</output
+          >
+          km
+        </div>
+      </div>
+
+      <button type="submit">Create account</button>
+    </form>
+  </body>
+</html>
